@@ -7,8 +7,15 @@ using (var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.R
 using (StreamReader sr = new(fs, Encoding.Default))
 {
     string? line;
-    while ((line = sr.ReadLine()) is not null)
+    while (true)
     {
-        Console.WriteLine(line);
+        if ((line = sr.ReadLine()) is not null)
+        {
+            Console.WriteLine(line);
+        }
+        else
+        {
+            Thread.Sleep(500);
+        }
     }
 }
