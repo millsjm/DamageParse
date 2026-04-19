@@ -1,9 +1,11 @@
-﻿Console.WriteLine("Hello, World!");
+﻿
 
-using (FileStream fs = File.OpenRead(@"C:\Quarm\TAKPv22\eqlog_Ironstrike_pq.proj.txt"))
+
+using (StreamReader sr = new(@"C:\Quarm\TAKPv22\eqlog_Ironstrike_pq.proj.txt"))
 {
-    while(fs.Length > 0)
+    string? line;
+    while ((line = sr.ReadLine()) is not null)
     {
-        
+        Console.WriteLine(line);
     }
 }
